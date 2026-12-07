@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Webcam -> ASCII Body Mirror</title>
+  <link rel="stylesheet" href="style.css?v=3" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header Bar -->
+    <header class="top-bar">
+      <div class="brand">
+        <span class="dot"></span>
+        <h1>WEBCAM -&gt; ASCII BODY MIRROR</h1>
+        <span id="status-badge" class="badge">STARTING CAMERA...</span>
+      </div>
+      <div class="top-actions">
+        <span id="fps-label" class="fps">24 FPS (ECO)</span>
+        <button id="cam-toggle-btn" class="btn">⏹ Stop Cam</button>
+        <button id="layout-btn" class="btn">◫ Split View</button>
+        <button id="copy-btn" class="btn">📋 Copy ASCII</button>
+        <button id="snap-btn" class="btn accent">📸 Snapshot</button>
+      </div>
+    </header>
+
+    <!-- Main Split Workspace -->
+    <main id="stage" class="stage split">
+      <section class="pane cam-pane">
+        <div class="pane-tag">LIVE WEBCAM</div>
+        <video id="webcam" autoplay playsinline muted></video>
+        <div id="cam-overlay" class="cam-overlay hidden">
+          <div class="cam-msg" id="cam-msg">Allow webcam access to animate your ASCII body</div>
+          <button id="retry-cam-btn" class="btn accent">🎥 Enable Camera</button>
+        </div>
+      </section>
+
+      <section class="pane ascii-pane">
+        <div class="pane-tag">LIVE ASCII BODY CODE</div>
+        <canvas id="ascii-canvas"></canvas>
+      </section>
+    </main>
+
+    <!-- Bottom Controls Dock -->
+    <footer class="controls-bar">
+      <div class="mode-group">
+        <button class="mode-btn active" data-mode="color">🎨 Color</button>
+        <button class="mode-btn" data-mode="matrix">🟢 Matrix</button>
+        <button class="mode-btn" data-mode="cyber">⚡ Cyber</button>
+        <button class="mode-btn" data-mode="fire">🔥 Fire</button>
+        <button class="mode-btn" data-mode="rainbow">🌈 Prism</button>
+        <button class="mode-btn" data-mode="mono">⬜ Classic</button>
+      </div>
+
+      <div class="fx-group">
+        <button id="trails-btn" class="btn active" title="हाथ व शरीर हिलाने पर चमकते नियॉन कण">✨ Motion Trails</button>
+        <button id="outline-btn" class="btn" title="सिर्फ बॉडी की चमकती हुई आउटलाइन दिखाएँ">◈ Edge Outline</button>
+        <button id="audio-btn" class="btn" title="आपकी आवाज़ या गाने की बीट पर बॉडी ग्लो">🎙️ Audio Glow</button>
+      </div>
+
+      <label class="slider-group">
+        <span>Detail</span>
+        <input type="range" id="detail-slider" min="55" max="130" value="90" />
+      </label>
+
+      <label class="slider-group">
+        <span>Contrast</span>
+        <input type="range" id="contrast-slider" min="70" max="220" value="130" />
+      </label>
+
+      <label class="slider-group">
+        <span>BG Cutoff</span>
+        <input type="range" id="cutoff-slider" min="0" max="110" value="22" />
+      </label>
+
+      <button id="mirror-btn" class="btn active">⇄ Mirror</button>
+    </footer>
+  </div>
+
+  <canvas id="sample-canvas" style="display:none"></canvas>
+  <script type="module" src="app.js?v=3"></script>
+</body>
+</html>
